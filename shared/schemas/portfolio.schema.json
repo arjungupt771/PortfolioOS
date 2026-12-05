@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PortfolioContent",
+  "description": "Canonical structured portfolio content contract shared between PortfolioOS and the public portfolio website.",
+  "type": "object",
+  "required": ["schema_version", "projects", "skills", "experience", "achievements"],
+  "properties": {
+    "schema_version": { "type": "string", "default": "1.0.0" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "slug", "short_description", "tech_stack", "featured", "visibility"],
+        "properties": {
+          "title": { "type": "string" },
+          "slug": { "type": "string" },
+          "short_description": { "type": "string" },
+          "full_description": { "type": "string" },
+          "problem": { "type": "string" },
+          "solution": { "type": "string" },
+          "features": { "type": "array", "items": { "type": "string" } },
+          "tech_stack": { "type": "array", "items": { "type": "string" } },
+          "github_url": { "type": ["string", "null"] },
+          "demo_url": { "type": ["string", "null"] },
+          "featured": { "type": "boolean" },
+          "visibility": { "type": "string", "enum": ["public", "private"] }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "category"],
+        "properties": {
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "proficiency": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["company", "role", "start_date"],
+        "properties": {
+          "company": { "type": "string" },
+          "role": { "type": "string" },
+          "start_date": { "type": "string" },
+          "end_date": { "type": ["string", "null"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "description"],
+        "properties": {
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "date": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}
